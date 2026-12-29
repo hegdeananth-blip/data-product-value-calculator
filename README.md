@@ -33,7 +33,7 @@ The build is a plain static site in `dist/`. It uses a relative base path, so th
 **Recommended: `roi.hegdeananth.com` on GitHub Pages.** A subdomain keeps the calculator independent of the homepage (own repo, own deploys, nothing to coordinate) and needs one DNS record.
 
 1. Push this repo to GitHub (public, so it's open source).
-2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The included workflow (`.github/workflows/deploy.yml`) runs the tests, builds and publishes on every push to `main`.
+2. Repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. The included workflow (`.github/workflows/deploy.yml`) runs the tests, builds and publishes on every push to `main`. While the repo is private it only tests and builds, so after this step open **Actions → Deploy to GitHub Pages → Run workflow** once to go live.
 3. **Settings → Pages → Custom domain:** `roi.hegdeananth.com`, then tick **Enforce HTTPS** once the certificate is issued (usually minutes).
 4. At **Porkbun → Domain Management → hegdeananth.com → DNS**, add:
    `CNAME` · host `roi` · answer `<your-github-username>.github.io` · TTL 600.

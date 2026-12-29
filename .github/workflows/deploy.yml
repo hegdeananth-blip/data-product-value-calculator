@@ -1,4 +1,7 @@
 # Test, build and publish to GitHub Pages on every push to main.
+# While the repo is private (Pages not on), only the test + build job runs.
+# After making the repo public and setting Pages > Source to "GitHub Actions",
+# run this workflow once from the Actions tab ("Run workflow") to go live.
 name: Deploy to GitHub Pages
 
 on:
@@ -27,11 +30,14 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: test -f dist/CNAME && test -f dist/og-image.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
     needs: build
+    # Skip (instead of failing) until the repo is public and Pages is on.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     environment:
       name: github-pages
