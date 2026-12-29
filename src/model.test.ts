@@ -91,6 +91,19 @@ describe("NPV", () => {
     expect(r.yearlyBenefit.map((x) => Math.round(x))).toEqual([480_000, 900_000, 1_200_000]);
   });
 
+  test("scenarios change only value and trust: costs, adoption and timing stay as entered", () => {
+    const i = with_({ annualRunCost: 300_000, timeToValueMonths: 4, adoptionY1: 50 });
+    const runs = (["conservative", "base", "optimistic"] as const).map((s) => computeResults(i, s));
+    for (const r of runs) {
+      expect(r.cumulative[0]).toBe(-1_000_000); // build cost unchanged
+      r.yearlyRunCost.forEach((c, k) => expect(c).toBeCloseTo(runs[1].yearlyRunCost[k], 6)); // run cost unchanged
+    }
+    expect(runs[0].grossAnnualValue).toBeCloseTo(runs[1].grossAnnualValue * 0.6, 6);
+    expect(runs[2].grossAnnualValue).toBeCloseTo(runs[1].grossAnnualValue * 1.4, 6);
+    expect(runs[0].npv).toBeLessThan(runs[1].npv);
+    expect(runs[2].npv).toBeGreaterThan(runs[1].npv);
+  });
+
   test("scenario lens scales value ×0.6 / ×1.4 and shifts trust ±10, capped", () => {
     const t70 = with_({ trustFreshness: 70, trustQuality: 70, trustLineage: 70, trustOwnership: 70 });
     const cons = computeResults(t70, "conservative");

@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { fmtMoney, fmtPct } from "../format";
-import { BUILD_PAYBACK_MONTHS, DISCOUNT_RATE, PILOT_TRUST_THRESHOLD, SCENARIOS, type Inputs, type Results, type Scenario } from "../model";
+import { BUILD_PAYBACK_MONTHS, DISCOUNT_RATE, PILOT_TRUST_THRESHOLD, SCENARIOS, computeResults, type Inputs, type Results, type Scenario } from "../model";
+import { VerdictBadge } from "./Results";
 
-function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+function Step({ n, title, id, children }: { n: number; title: string; id?: string; children: ReactNode }) {
   return (
-    <li className="relative pl-10">
+    <li id={id} className="relative scroll-mt-6 pl-10">
       <span aria-hidden className="absolute left-0 top-0 flex h-7 w-7 items-center justify-center rounded-full bg-teal-50 text-sm font-semibold text-teal-700 ring-1 ring-teal-200">
         {n}
       </span>
@@ -22,13 +23,18 @@ function Formula({ children }: { children: ReactNode }) {
 export function HowItWorks({ i, r, scenario }: { i: Inputs; r: Results; scenario: Scenario }) {
   const sc = SCENARIOS[scenario];
   const b = r.breakdown;
+  // Read the factors straight from the model so this text can never drift from the math.
+  const scenarioRows = (Object.keys(SCENARIOS) as Scenario[]).map((key) => {
+    const res = computeResults(i, key);
+    return { key, ...SCENARIOS[key], npv: res.npv, verdict: res.verdict };
+  });
   return (
     <section id="how" aria-labelledby="how-heading" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8">
       <h2 id="how-heading" className="text-xl font-semibold tracking-tight text-navy-900">
         How this works
       </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
-        Every number above comes from six steps. The formulas below are filled in live with your inputs
+        Every number above comes from seven steps. The formulas below are filled in live with your inputs
         {scenario !== "base" && (
           <>
             {" "}
@@ -103,9 +109,43 @@ export function HowItWorks({ i, r, scenario }: { i: Inputs; r: Results; scenario
             </li>
           </ul>
           <p>
-            Scenarios scale every value stream (×0.6 / ×1.0 / ×1.4) and shift trust (−10 / 0 / +10, capped 0–100). Sensitivity moves one driver ±25% at a time within the
-            selected scenario; adoption, trust and attribution are capped at 100%.
+            Sensitivity moves one driver ±25% at a time within the selected scenario (step 7); adoption, trust and attribution are capped at 100%.
           </p>
+        </Step>
+
+        <Step n={7} id="scenarios" title="Scenarios: Conservative, Base, Optimistic">
+          <p>
+            The scenario toggle is a quick stress test of your value assumptions. It changes two things: every value stream (productivity, revenue, risk avoided and cost avoided)
+            is multiplied by the same factor, and the data trust score moves up or down, capped between 0 and 100. Build cost, run cost, adoption and time to first value stay
+            exactly as you entered them. Everything else is recalculated: NPV, payback, ROI, break-even adoption, the sensitivity bars and the verdict. Because lower trust cuts
+            value a second time, Conservative can flip a verdict.
+          </p>
+          <ul className="space-y-2">
+            {scenarioRows.map((row) => (
+              <li
+                key={row.key}
+                className={`flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg px-3 py-2.5 ring-1 ${
+                  row.key === scenario ? "bg-teal-50 ring-teal-300" : "bg-slate-50 ring-slate-200"
+                }`}
+              >
+                <span className="min-w-0">
+                  <strong className="text-navy-900">{row.label}</strong>
+                  <span className="text-slate-600">
+                    {" "}
+                    · <span className="whitespace-nowrap">value ×{row.valueFactor}</span> ·{" "}
+                    <span className="whitespace-nowrap">
+                      {row.trustShift === 0 ? "trust as entered" : `trust ${row.trustShift > 0 ? "+" : "−"}${Math.abs(row.trustShift)}`}
+                    </span>
+                  </span>
+                  {row.key === scenario && <span className="ml-2 text-xs font-semibold text-teal-700">Showing now</span>}
+                </span>
+                <span className="flex items-center gap-2 tabular-nums">
+                  <span className="text-slate-700">NPV {fmtMoney(row.npv)}</span>
+                  <VerdictBadge verdict={row.verdict} size="sm" />
+                </span>
+              </li>
+            ))}
+          </ul>
         </Step>
       </ol>
 

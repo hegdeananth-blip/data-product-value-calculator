@@ -131,6 +131,11 @@ export function ResultsPanel({
 
       <div className="mt-5">
         <ScenarioToggle value={scenario} onChange={onScenario} dark />
+        <p className="mt-2 text-right text-xs">
+          <a href="#scenarios" className="text-slate-300 underline decoration-slate-500 underline-offset-4 hover:text-white">
+            What do the scenarios change?
+          </a>
+        </p>
       </div>
 
       <dl className="mt-5 grid grid-cols-2 gap-2.5">
