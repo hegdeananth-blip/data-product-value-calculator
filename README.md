@@ -6,7 +6,7 @@ A free, open-source calculator that estimates the economic value of a proposed d
 
 Built by Ananth Hegde, Head of Data Products. MIT licensed.
 
-- **No login, no backend, no tracking.** Everything runs in the browser. Nothing is stored or sent.
+- **No login, no backend, no cookies.** The calculator runs in the browser and your inputs never leave it. Only anonymous visit counts are kept (see [Analytics](#analytics)).
 - **Transparent math.** Every formula lives in one commented file, [`src/model.ts`](src/model.ts), covered by unit tests, and is shown live in the app's "How this works" section.
 - **Shareable.** Every input is encoded in the URL, so a link reproduces the exact scenario. Copy a LinkedIn/Slack-ready summary or download a CSV.
 
@@ -111,6 +111,19 @@ src/
   App.tsx           layout, summary, CSV, sharing
   components/       fields, results panel, charts, "How this works"
 ```
+
+## Analytics
+
+The live site counts visits with [GoatCounter](https://www.goatcounter.com): free, open source, cookieless, and no consent banner needed. It records page views (path only, never the scenario in the URL), the referring site, browser size and country, plus these named click events:
+
+| Event | When |
+| --- | --- |
+| `linkedin-profile-click` | Someone clicks the byline to open the author's LinkedIn profile |
+| `github-click` | Someone clicks the "Open source" link |
+| `shared-scenario-open` | Someone opens a shared scenario link |
+| `copy-summary`, `copy-link`, `download-csv` | Someone uses a sharing button |
+
+It never records inputs, results, cookies, fingerprints or anything that identifies a person. The site code lives in `src/site.ts` (`goatcounterCode`); set it to `""` to turn analytics off. Code in `src/analytics.ts`. Analytics are skipped on localhost and in file previews.
 
 ## License
 

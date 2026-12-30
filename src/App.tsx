@@ -8,6 +8,7 @@ import { computeResults, sensitivity, SCENARIOS, type Inputs, type Results, type
 import { DEFAULT_PRESET, PRESETS } from "./presets";
 import { decodeState, encodeState } from "./url";
 import { SITE } from "./site";
+import { track } from "./analytics";
 
 const sameInputs = (a: Inputs, b: Inputs) => (Object.keys(a) as (keyof Inputs)[]).every((k) => Math.abs(a[k] - b[k]) < 1e-9);
 
@@ -163,9 +164,16 @@ export default function App() {
 
   const url = shareUrl(inputs, scenario, activePreset?.id ?? null);
 
-  const onCopySummary = async () => setToast((await copyText(buildSummary(name, inputs, results, scenario, url))) ? "Summary copied. Paste it into LinkedIn or Slack." : "Couldn't copy. Your browser blocked it.");
-  const onCopyLink = async () => setToast((await copyText(url)) ? "Link copied. It reproduces this exact scenario." : "Couldn't copy. Your browser blocked it.");
+  const onCopySummary = async () => {
+    track("copy-summary");
+    setToast((await copyText(buildSummary(name, inputs, results, scenario, url))) ? "Summary copied. Paste it into LinkedIn or Slack." : "Couldn't copy. Your browser blocked it.");
+  };
+  const onCopyLink = async () => {
+    track("copy-link");
+    setToast((await copyText(url)) ? "Link copied. It reproduces this exact scenario." : "Couldn't copy. Your browser blocked it.");
+  };
   const onCsv = () => {
+    track("download-csv");
     const blob = new Blob([buildCsv(name, inputs, results, scenario)], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -195,7 +203,7 @@ export default function App() {
           <p className="mt-5 text-sm text-slate-400">
             Built by{" "}
             {SITE.linkedinUrl ? (
-              <a href={SITE.linkedinUrl} className="font-medium text-white underline decoration-teal-400/60 underline-offset-4 hover:decoration-teal-300" rel="me noopener" target="_blank">
+              <a href={SITE.linkedinUrl} onClick={() => track("linkedin-profile-click")} className="font-medium text-white underline decoration-teal-400/60 underline-offset-4 hover:decoration-teal-300" rel="me noopener" target="_blank">
                 Ananth Hegde
               </a>
             ) : (
@@ -363,11 +371,11 @@ export default function App() {
             <strong className="font-semibold text-navy-900">Estimates, not promises.</strong> The point is to argue about assumptions before you spend, not after.
           </p>
           <p className="mt-3 sm:mt-0">
-            Runs entirely in your browser. Nothing is stored or sent.
+            Your inputs never leave your browser. Only anonymous visit counts are kept: no cookies, nothing that identifies you.
             {SITE.repoUrl && (
               <>
                 {" "}
-                <a href={SITE.repoUrl} className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-600" target="_blank" rel="noopener">
+                <a href={SITE.repoUrl} onClick={() => track("github-click")} className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-600" target="_blank" rel="noopener">
                   Open source (MIT)
                 </a>
               </>

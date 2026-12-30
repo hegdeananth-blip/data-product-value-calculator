@@ -9,4 +9,9 @@ export const SITE = {
   linkedinUrl: "https://www.linkedin.com/in/hegdeananth/",
   /** Public GitHub repo URL once published. When empty, the footer hides the source link. */
   repoUrl: "https://github.com/hegdeananth-blip/data-product-value-calculator",
+  /**
+   * GoatCounter site code for anonymous visit counts (https://<code>.goatcounter.com).
+   * Cookieless, no personal data. Set to "" to turn analytics off entirely.
+   */
+  goatcounterCode: "hegdeananth",
 };
