@@ -5,6 +5,8 @@
 export const SITE = {
   /** Where the live site is served. Used for share links in previews and in index.html meta tags. */
   canonicalUrl: "https://roi.hegdeananth.com/",
+  /** Your profile homepage. When empty, the "About" links are hidden. */
+  homepageUrl: "https://hegdeananth.com/",
   /** Your LinkedIn profile URL. When empty, the byline shows your name without a link. */
   linkedinUrl: "https://www.linkedin.com/in/hegdeananth/",
   /** Public GitHub repo URL once published. When empty, the footer hides the source link. */

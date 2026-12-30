@@ -11,7 +11,7 @@
  */
 import { SITE } from "./site";
 
-export type TrackedEvent = "linkedin-profile-click" | "github-click" | "shared-scenario-open" | "copy-summary" | "copy-link" | "download-csv";
+export type TrackedEvent = "linkedin-profile-click" | "homepage-click" | "github-click" | "shared-scenario-open" | "copy-summary" | "copy-link" | "download-csv";
 
 interface GoatCounter {
   count?: (vars: { path: string; title?: string; event?: boolean }) => void;

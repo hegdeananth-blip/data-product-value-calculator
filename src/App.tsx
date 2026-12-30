@@ -202,8 +202,8 @@ export default function App() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">Most data products fail before they're built — nobody priced the value.</p>
           <p className="mt-5 text-sm text-slate-400">
             Built by{" "}
-            {SITE.linkedinUrl ? (
-              <a href={SITE.linkedinUrl} onClick={() => track("linkedin-profile-click")} className="font-medium text-white underline decoration-teal-400/60 underline-offset-4 hover:decoration-teal-300" rel="me noopener" target="_blank">
+            {SITE.homepageUrl ? (
+              <a href={SITE.homepageUrl} onClick={() => track("homepage-click")} className="font-medium text-white underline decoration-teal-400/60 underline-offset-4 hover:decoration-teal-300" rel="me noopener">
                 Ananth Hegde
               </a>
             ) : (
@@ -211,6 +211,31 @@ export default function App() {
             )}
             , Head of Data Products.
           </p>
+          {(SITE.homepageUrl || SITE.linkedinUrl) && (
+            <div className="mt-3 flex flex-wrap gap-2 text-sm">
+              {SITE.homepageUrl && (
+                <a
+                  href={SITE.homepageUrl}
+                  onClick={() => track("homepage-click")}
+                  rel="me noopener"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 font-medium text-white ring-1 ring-white/15 transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+                >
+                  About Ananth <span aria-hidden>→</span>
+                </a>
+              )}
+              {SITE.linkedinUrl && (
+                <a
+                  href={SITE.linkedinUrl}
+                  onClick={() => track("linkedin-profile-click")}
+                  rel="me noopener"
+                  target="_blank"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3.5 py-1.5 font-medium text-white ring-1 ring-white/15 transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-400"
+                >
+                  LinkedIn <span aria-hidden>↗</span>
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </header>
 
@@ -372,6 +397,15 @@ export default function App() {
           </p>
           <p className="mt-3 sm:mt-0">
             Your inputs never leave your browser. Only anonymous visit counts are kept: no cookies, nothing that identifies you.
+            {SITE.homepageUrl && (
+              <>
+                {" "}
+                <a href={SITE.homepageUrl} onClick={() => track("homepage-click")} className="font-medium text-teal-700 underline underline-offset-4 hover:text-teal-600" rel="me noopener">
+                  About the author
+                </a>
+                {SITE.repoUrl ? " ·" : ""}
+              </>
+            )}
             {SITE.repoUrl && (
               <>
                 {" "}

@@ -46,7 +46,7 @@ The build is a plain static site in `dist/`. It uses a relative base path, so th
 
 **Before you deploy, edit two places if the address changes:**
 
-- `src/site.ts` — `canonicalUrl`, plus your `linkedinUrl` (byline link) and `repoUrl` (footer "Open source" link). Both links are hidden while empty. There is deliberately no email address anywhere on the site.
+- `src/site.ts` — `canonicalUrl`, plus your `homepageUrl` (byline name, "About" links), `linkedinUrl` (LinkedIn link) and `repoUrl` (footer "Open source" link). Each link is hidden while empty. There is deliberately no email address anywhere on the site.
 - `index.html` — the `canonical`, `og:url`, `og:image` and `twitter:image` URLs (LinkedIn needs absolute URLs for the preview card). `public/og-image.png` is the 1200×630 card image.
 
 After deploying, paste the URL into LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/) to refresh the preview card.
@@ -118,7 +118,8 @@ The live site counts visits with [GoatCounter](https://www.goatcounter.com): fre
 
 | Event | When |
 | --- | --- |
-| `linkedin-profile-click` | Someone clicks the byline to open the author's LinkedIn profile |
+| `homepage-click` | Someone clicks the author's name, "About Ananth" or "About the author" to open hegdeananth.com |
+| `linkedin-profile-click` | Someone clicks the LinkedIn link to open the author's LinkedIn profile |
 | `github-click` | Someone clicks the "Open source" link |
 | `shared-scenario-open` | Someone opens a shared scenario link |
 | `copy-summary`, `copy-link`, `download-csv` | Someone uses a sharing button |
